@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PONIES!!</title>
+<meta name="claude:search" content="Perfil web editable estilo Y2K y MySpace, rosa y negro, con estrellas neón cayendo. Permite cambiar textos y fotos, añadir amigos y dejar comentarios.">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--rosa:#ff3fbf;--claro:#ffc4ea;--texto:#fff;--caja:rgba(14,0,11,.9);--px:'Silkscreen',monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:var(--texto);font:14px/1.5 Verdana,sans-serif;min-height:100vh}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;max-width:1000px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:20px;align-items:start}
+.col{display:grid;gap:20px}
+h1{font:700 32px/1.25 var(--px);text-align:center;text-shadow:0 0 8px var(--rosa),0 0 18px var(--rosa)}
+.caja{background:var(--caja);border:5px double var(--rosa);border-radius:6px;box-shadow:0 0 14px rgba(255,63,191,.45)}
+h2{font:700 14px var(--px);padding:10px 12px;border-bottom:1px solid var(--rosa);background:linear-gradient(90deg,#4a0636,#16000f);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+h2 small{display:block;width:100%;font-size:10px;color:var(--claro)}
+.cont{padding:16px}
+.centro{text-align:center}
+hr{border:0;border-top:1px solid #6b1f50;margin:16px 0}
+b,.rosa{color:var(--claro)}
+.yo{display:flex;gap:14px;align-items:center}
+.foto{display:block;background:#1d0316 center/cover;border:3px solid var(--rosa);border-radius:5px;box-shadow:0 0 8px var(--rosa);cursor:pointer;position:relative;flex:none;aspect-ratio:1}
+.foto::after{content:"★ foto";position:absolute;inset:0;display:grid;place-items:center;font:10px var(--px);color:var(--claro)}
+.foto.llena::after{content:""}
+.foto:focus-within{outline:3px solid #0ff}
+.foto input{position:absolute;opacity:0;width:1px;height:1px}
+.grande{width:175px;max-width:45%}
+.online::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#2a9d6f;margin-right:7px}
+.online{color:#7dffc4;font-weight:700}
+.tabla{display:grid;grid-template-columns:100px 1fr;gap:12px;font-size:12px}
+[contenteditable]{outline:0;border-radius:3px;overflow-wrap:anywhere;white-space:pre-wrap}
+[contenteditable]:hover{background:rgba(255,63,191,.12)}
+[contenteditable]:focus{background:rgba(255,63,191,.2);outline:1px dashed var(--claro)}
+button{font:700 11px var(--px);color:#fff;background:linear-gradient(#ff5cc8,#b0087a);border:1px solid var(--claro);border-radius:4px;padding:6px 10px;cursor:pointer}
+button:hover{filter:brightness(1.2)}
+.amigos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;text-align:center;margin-top:12px}
+.amigos .foto{width:100%;margin-top:4px}
+.com{display:flex;gap:12px;border:1px solid #6b1f50;border-radius:4px;padding:10px;margin-top:10px}
+.com .foto{width:56px;height:56px}
+.com>div{min-width:0;flex:1}
+.ver{background:none;border:0;color:var(--claro);font:12px Verdana;text-decoration:underline;padding:0;margin-top:12px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<canvas id="cielo" aria-hidden="true"></canvas>
+<main>
+<div class="col">
+  <h1 contenteditable data-k="titulo">CREADO POR
+CRIZALIS!!</h1>
+  <section class="caja cont">
+    <div class="yo">
+      <label class="foto grande" data-k="yo"><input type="file" accept="image/*" aria-label="Poner foto de perfil"></label>
+      <div>
+        <b>estado:</b>
+        <div contenteditable data-k="estado"><strong>bad queen✨</strong></div>
+        <p contenteditable data-k="frase">¡Siempre cree en la amistad! &lt;3</p>
+        <p class="online">ONLINE!</p>
+      </div>
+    </div>
+    <hr>
+    <p class="centro">✨ <b>Mood:</b> <span contenteditable data-k="mood">CRISALIS TIENE RAZON :3</span> ✨</p>
+  </section>
+  <section class="caja">
+    <h2>INTERESES DE LOS PONIES EN URO!!<small>★ CLIC PARA EDITAR</small></h2>
+    <div class="cont tabla">
+      <b>General</b><div contenteditable data-k="general">★ TOLERNACIA
+★ AMISTAD
+★ IGUALDAD
+★ AMOR
+★ CONVIVIR
+★ Y PONIES</div>
+      <b>Música</b><div contenteditable data-k="musica">★ HAPPY CORE
+★ NIGHT CORE
+★ MALICE MIZER
+★ BRUTAL PIG</div>
+    </div>
+  </section>
+</div>
+<div class="col">
+  <section class="caja">
+    <h2>SOBRE URO DE MI VIDA <span aria-hidden="true">💖</span></h2>
+    <div class="cont centro">
+      <p class="rosa">Acerca de URO:</p>
+      <p contenteditable data-k="acerca">¡¡HOLA!! ¡¡BIENVENID@ Somos la trinchera de la princesa celestia del oriente boliviano. Nos organizamos desde las bases para defender la justicia social, los derechos de la clase trabajadora y la soberanía de los pueblos frente a la explotación y el poder oligárquico.</p>
+      <hr>
+      <p class="rosa">A quién me gustaría conocer:</p>
+      <p contenteditable data-k="conocer">a mis amigos de URO y a shine armor</p>
+    </div>
+  </section>
+  <section class="caja">
+    <h2>ADMINISTRADORES <button id="masAmigo">+ AÑADIR AMIGO</button></h2>
+    <div class="cont">
+      <p class="centro">PONIES!! tiene <b id="nA"></b> amigos.</p>
+      <div class="amigos" id="amigos"></div>
+      <button class="ver" id="ver" hidden></button>
+    </div>
+  </section>
+  <section class="caja">
+    <h2>COMENTARIOS DE AMIGOS <button id="masCom">+ AÑADIR COMENTARIO</button></h2>
+    <div class="cont">
+      <p class="centro" style="font-size:12px">Mostrando <b id="nC"></b> comentarios (haz clic en cualquier texto o foto para editar)</p>
+      <div id="coms"></div>
+    </div>
+  </section>
+</div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const fotosDef={
+  yo:'https://lh3.googleusercontent.com/d/19-Okg_H-a6tcmrD2aISFOGknelZam_bC',
+  a0:'https://lh3.googleusercontent.com/d/1b31UWP2mtC3ivGuhAxfdn2kPwInVdN78',
+  a1:'https://lh3.googleusercontent.com/d/1hugxXde3MW0-EOKcOyPZPFUjgmLvNaHQ',
+  a2:'https://lh3.googleusercontent.com/d/1Uxc_L0qn28KV4kg6wi_JHRsRIoSoSiSv',
+  c0:'https://lh3.googleusercontent.com/d/1p6-pqdpnwFXmgiTd7W8PXvCQ2xS_BPfM'
+};
+let d={t:{},f:{...fotosDef},a:['KRIKOSO','MAYA','MAX'],c:[{n:'perrito de fernanflo',m:'calajo, ni el pan esta tan duro com esta web'}]},todos=false;
+try{
+  const g=JSON.parse(localStorage.getItem('ponies'));
+  if(g){
+    d=g;
+    d.f={...fotosDef,...(d.f||{})};
+  }
+}catch(e){}
+const guardar=()=>{try{localStorage.setItem('ponies',JSON.stringify(d))}catch(e){}};
+
+function texto(el,valor,alCambiar){
+  el.contentEditable='plaintext-only';
+  if(valor!==undefined)el.textContent=valor;
+  el.oninput=()=>{alCambiar(el.innerText);guardar()};
+}
+function foto(el,k){
+  const pintar=()=>{if(d.f[k]){el.style.backgroundImage=`url(${d.f[k]})`;el.classList.add('llena')}};
+  pintar();
+  el.querySelector('input').onchange=e=>{
+    const file=e.target.files[0];if(!file)return;
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.createElement('canvas'),l=Math.min(img.width,img.height);
+      c.width=c.height=300;
+      c.getContext('2d').drawImage(img,(img.width-l)/2,(img.height-l)/2,l,l,0,0,300,300);
+      d.f[k]=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(img.src);pintar();guardar();
+    };
+    img.src=URL.createObjectURL(file);
+  };
+}
+function marco(k){
+  const l=document.createElement('label');l.className='foto';
+  l.innerHTML='<input type="file" accept="image/*" aria-label="Poner foto">';
+  foto(l,k);return l;
+}
+function lista(){
+  $('#amigos').replaceChildren(...(todos?d.a:d.a.slice(0,3)).map((n,i)=>{
+    const x=document.createElement('div'),b=document.createElement('b');
+    texto(b,n,v=>d.a[i]=v);x.append(b,marco('a'+i));return x;
+  }));
+  $('#nA').textContent=d.a.length;
+  $('#ver').hidden=d.a.length<=3;
+  $('#ver').textContent=todos?'[ver menos]':'[ver más]';
+  $('#coms').replaceChildren(...d.c.map((c,i)=>{
+    const x=document.createElement('div'),t=document.createElement('div'),n=document.createElement('b'),m=document.createElement('p');
+    x.className='com';
+    texto(n,c.n,v=>c.n=v);texto(m,c.m,v=>c.m=v);
+    t.append(n,m);x.append(marco('c'+i),t);return x;
+  }));
+  $('#nC').textContent=d.c.length;
+}
+document.querySelectorAll('[contenteditable][data-k]').forEach(el=>{
+  const k=el.dataset.k;texto(el,d.t[k],v=>d.t[k]=v);
+});
+foto($('.grande'),'yo');
+$('#masAmigo').onclick=()=>{d.a.push('NUEVO PONY');todos=true;guardar();lista()};
+$('#masCom').onclick=()=>{d.c.push({n:'tu nombre',m:'escribe aquí tu comentario'});guardar();lista()};
+$('#ver').onclick=()=>{todos=!todos;lista()};
+lista();
+
+const cv=$('#cielo'),g=cv.getContext('2d'),col=['#ff2fb3','#ffee00','#22ff55','#00e5ff','#2f7bff','#9b3fff','#ffa318'];
+let W,H,s=[];
+function nueva(){
+  const r=Math.random()**3*20+3;
+  return{x:Math.random()*W,y:Math.random()*H,r,v:r*8+60,a:Math.random()*6,giro:Math.random()-.5,c:col[Math.random()*col.length|0]};
+}
+function medir(){
+  const p=devicePixelRatio||1;W=innerWidth;H=innerHeight;
+  cv.width=W*p;cv.height=H*p;g.setTransform(p,0,0,p,0,0);
+  s=Array.from({length:Math.min(260,W*H/3500|0)},nueva);
+}
+let antes=0;
+function pintar(t){
+  const dt=Math.min((t-antes)/1000||0,.05);antes=t;
+  g.clearRect(0,0,W,H);
+  for(const e of s){
+    e.y+=e.v*dt;e.a+=e.giro*dt;
+    if(e.y>H+e.r){e.y=-e.r;e.x=Math.random()*W}
+    g.beginPath();
+    for(let i=0;i<10;i++){
+      const q=e.a+i*Math.PI/5,r=i%2?e.r*.48:e.r;
+      g.lineTo(e.x+Math.sin(q)*r,e.y-Math.cos(q)*r);
+    }
+    g.closePath();g.strokeStyle=e.c;
+    g.globalAlpha=.25;g.lineWidth=e.r/3+2;g.stroke();
+    g.globalAlpha=1;g.lineWidth=Math.max(1,e.r/10);g.stroke();
+  }
+  requestAnimationFrame(pintar);
+}
+addEventListener('resize',medir);
+medir();requestAnimationFrame(pintar);
+</script>
+</body>
+</html>
